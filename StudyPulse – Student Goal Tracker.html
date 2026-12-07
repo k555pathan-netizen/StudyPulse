@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyPulse – Student Goal Tracker</title>
+<style>
+:root{--bg:#0b0b1a;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#f4f4ff;--mu:#a5a8c8;--a:#8b5cf6;--b:#22d3ee;--c:#f472b6;--g:#34d399;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b1a;--tx:#f4f4ff}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:140px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 400px at 10% 0%,#7c3aed66,transparent),radial-gradient(500px 400px at 100% 30%,#0ea5e955,transparent),radial-gradient(500px 500px at 20% 100%,#ec489955,transparent)}
+body::after{content:"Ayans Developer's";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:min(13vw,90px);font-weight:800;white-space:nowrap;opacity:.05;pointer-events:none;z-index:50}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:4px 0 2px;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:14px;margin-bottom:16px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px #0006,inset 0 1px 0 #fff3}
+.card h3{margin:0 0 10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ringbox{text-align:center}.ringbox svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ringbox b{display:block;margin-top:-72px;font-size:22px;position:relative}.ringbox small{display:block;margin-top:46px;color:var(--mu)}
+.stat{font-size:28px;font-weight:800}.mu{color:var(--mu);font-size:13px}
+input,select,button{font:inherit;color:var(--tx);border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.08);padding:10px 12px;outline:none;max-width:100%}
+select option{color:#111}
+input:focus,select:focus{border-color:var(--b);box-shadow:0 0 0 3px #22d3ee33}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.row>input{flex:1;min-width:110px}
+button{cursor:pointer;transition:.2s}button:active{transform:scale(.96)}
+.btn{background:linear-gradient(135deg,var(--a),var(--c));border:0;font-weight:700;box-shadow:0 6px 18px #8b5cf655}
+.ok{background:linear-gradient(135deg,#10b981,#22d3ee);border:0;font-weight:700}.no{background:linear-gradient(135deg,#f43f5e,#fb923c);border:0;font-weight:700}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.item .t{flex:1}.done .t b{text-decoration:line-through;opacity:.5}
+.x{background:none;border:0;color:var(--mu);padding:4px 8px}
+.bar{height:9px;background:#ffffff1a;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b),var(--a));transition:width .6s}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ffffff0d;font-size:13px;cursor:pointer}
+.cal .P{background:linear-gradient(135deg,#10b981,#22d3ee)}.cal .A{background:linear-gradient(135deg,#f43f5e,#fb923c)}.cal .h{background:none;cursor:default;color:var(--mu);font-size:11px}
+.timer{font-size:46px;font-weight:800;text-align:center;letter-spacing:2px;margin:8px 0}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom,0px));width:min(94%,520px);display:flex;justify-content:space-around;background:rgba(20,20,45,.75);border:1px solid var(--bd);border-radius:26px;padding:8px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px #000a;z-index:60}
+nav button{background:none;border:0;font-size:11px;padding:6px 8px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px}
+nav button span{font-size:20px}nav button.on{color:#fff;background:linear-gradient(135deg,#8b5cf6aa,#22d3ee66)}
+.wm{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--mu);z-index:61;pointer-events:none}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--a),var(--c));padding:12px 18px;border-radius:16px;font-weight:700;z-index:99;box-shadow:0 10px 30px #000a;max-width:92%}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#ffffff1c;font-size:12px;margin-right:4px}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<nav id="nav"></nav>
+<div class="wm">Ayans Developer's</div>
+<script>
+var KEY='studypulse_v1',tab='home',run=null;
+var S={goalAtt:90,goalHw:80,phoneLimit:120,att:{},hw:[],exams:[],acts:[],rem:[]};
+try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return dk(new Date())}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var tabs=[['home','🏠','Home'],['att','📅','Attend'],['hw','📚','Homework'],['ex','🏆','Exams'],['fo','⏱️','Tracker'],['rm','⏰','Remind']];
+var quotes=['Small steps every day beat big plans never started.','Your future self is cheering for you. 💜','Discipline is choosing what you want most over what you want now.','Rest is part of the plan. Then go again!','Progress, not perfection.'];
+function ring(p,col,l){p=Math.max(0,Math.min(100,p));return '<div class="ringbox"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff1a" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(2.513*p)+' 251.3"/></svg><b>'+Math.round(p)+'%</b><small>'+l+'</small></div>'}
+function attPct(){var k=Object.keys(S.att),p=k.filter(function(x){return S.att[x]=='P'}).length;return k.length?p/k.length*100:0}
+function hwPct(){return S.hw.length?S.hw.filter(function(h){return h.done}).length/S.hw.length*100:0}
+function streak(){var n=0,d=new Date();if(!S.att[dk(d)])d.setDate(d.getDate()-1);while(S.att[dk(d)]=='P'){n++;d.setDate(d.getDate()-1)}return n}
+function mins(type,day){return S.acts.filter(function(a){return a.date==day&&(!type||a.type==type)}).reduce(function(s,a){return s+a.min},0)}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},4500)}
+function go(t){tab=t;render()}
+function render(){
+ $('nav').innerHTML=tabs.map(function(t){return '<button class="'+(t[0]==tab?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');
+ $('app').innerHTML=({home:vHome,att:vAtt,hw:vHw,ex:vEx,fo:vFo,rm:vRm})[tab]();
+ if(tab=='fo')tick();
+}
+function vHome(){
+ var ap=attPct(),hp=hwPct(),pm=mins('Phone',today()),h=new Date().getHours();
+ var g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ return '<h1>'+g+', Champ ✨</h1><div class="sub">'+quotes[new Date().getDate()%quotes.length]+'</div>'+
+ '<div class="card"><h3>🎯 Your goals</h3><div class="grid">'+ring(ap,'#22d3ee','Attendance (goal '+S.goalAtt+'%)')+ring(hp,'#f472b6','Homework (goal '+S.goalHw+'%)')+'</div>'+
+ '<p class="mu" style="text-align:center">'+(ap>=S.goalAtt?'🔥 Attendance goal reached!':'Keep going – you need '+S.goalAtt+'% attendance.')+'</p></div>'+
+ '<div class="grid"><div class="card"><div class="mu">🔥 Streak</div><div class="stat">'+streak()+' days</div></div>'+
+ '<div class="card"><div class="mu">📱 Phone today</div><div class="stat" style="color:'+(pm>S.phoneLimit?'#fb7185':'#34d399')+'">'+pm+'m</div><div class="mu">limit '+S.phoneLimit+'m</div></div>'+
+ '<div class="card"><div class="mu">📖 Study today</div><div class="stat">'+mins('Study',today())+'m</div></div></div>'+
+ '<div class="card"><h3>⚙️ Set goals</h3><div class="row"><label class="mu">Attendance %<br><input type="number" min="1" max="100" value="'+S.goalAtt+'" onchange="S.goalAtt=+this.value;save();render()"></label>'+
+ '<label class="mu">Homework %<br><input type="number" min="1" max="100" value="'+S.goalHw+'" onchange="S.goalHw=+this.value;save();render()"></label>'+
+ '<label class="mu">Phone limit (min/day)<br><input type="number" min="10" value="'+S.phoneLimit+'" onchange="S.phoneLimit=+this.value;save();render()"></label></div></div>';
+}
+function mark(d,v){if(S.att[d]==v)delete S.att[d];else S.att[d]=v;save();render()}
+function cyc(d){var c=S.att[d];if(!c)S.att[d]='P';else if(c=='P')S.att[d]='A';else delete S.att[d];save();render()}
+function vAtt(){
+ var n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),c='',t=today();
+ ['S','M','T','W','T','F','S'].forEach(function(x){c+='<div class="h">'+x+'</div>'});
+ for(var i=0;i<first;i++)c+='<div class="h"></div>';
+ for(var d=1;d<=days;d++){var k=dk(new Date(y,m,d));c+='<div class="'+(S.att[k]||'')+'" style="'+(k==t?'outline:2px solid #fff':'')+'" onclick="cyc(\''+k+'\')">'+d+'</div>'}
+ var P=Object.values(S.att).filter(function(x){return x=='P'}).length,A=Object.values(S.att).filter(function(x){return x=='A'}).length;
+ return '<h1>Attendance</h1><div class="sub">Mark today, or tap any date to cycle Present → Absent → clear.</div>'+
+ '<div class="card"><h3>Today</h3><div class="row"><button class="ok" onclick="mark(\''+t+'\',\'P\')">✅ Present</button><button class="no" onclick="mark(\''+t+'\',\'A\')">❌ Absent</button></div>'+
+ '<div class="mu">Present '+P+' · Absent '+A+' · <b>'+Math.round(attPct())+'%</b> (goal '+S.goalAtt+'%)</div><div class="bar"><i style="width:'+attPct()+'%"></i></div></div>'+
+ '<div class="card"><h3>'+n.toLocaleString('en',{month:'long',year:'numeric'})+'</h3><div class="cal">'+c+'</div></div>';
+}
+function addHw(){var t=$('ht').value.trim();if(!t)return;S.hw.push({t:t,sub:$('hs').value.trim(),due:$('hd').value,done:false});save();render()}
+function togHw(i){S.hw[i].done=!S.hw[i].done;save();render();if(S.hw[i].done)toast('Nice work! 🎉 Homework done')}
+function delHw(i){S.hw.splice(i,1);save();render()}
+function vHw(){
+ var l=S.hw.map(function(h,i){return '<div class="item '+(h.done?'done':'')+'"><input type="checkbox" '+(h.done?'checked':'')+' onchange="togHw('+i+')" style="width:22px;height:22px"><div class="t"><b>'+esc(h.t)+'</b><div class="mu">'+(h.sub?'<span class="badge">'+esc(h.sub)+'</span>':'')+(h.due?'Due '+h.due:'')+'</div></div><button class="x" onclick="delHw('+i+')">✕</button></div>'}).join('')||'<p class="mu">No homework yet. Add your first task 👇</p>';
+ return '<h1>Homework</h1><div class="sub">'+Math.round(hwPct())+'% complete · goal '+S.goalHw+'%</div><div class="bar" style="margin-bottom:14px"><i style="width:'+hwPct()+'%"></i></div>'+
+ '<div class="card"><div class="row"><input id="ht" placeholder="Task (e.g. Algebra worksheet)"><input id="hs" placeholder="Subject"><input id="hd" type="date"><button class="btn" onclick="addHw()">Add</button></div>'+l+'</div>';
+}
+function addEx(){var s=$('es').value.trim(),m=+$('em').value,x=+$('ex').value||100;if(!s||isNaN(m)||$('em').value==='')return;S.exams.push({sub:s,m:m,max:x,date:today()});save();render()}
+function delEx(i){S.exams.splice(i,1);save();render()}
+function grade(p){return p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F'}
+function vEx(){
+ var tot=S.exams.reduce(function(s,e){return s+e.m/e.max*100},0),avg=S.exams.length?tot/S.exams.length:0;
+ var l=S.exams.map(function(e,i){var p=e.m/e.max*100;return '<div class="item" style="display:block"><div style="display:flex"><div class="t"><b>'+esc(e.sub)+'</b> <span class="badge">'+grade(p)+'</span><div class="mu">'+e.m+' / '+e.max+' · '+e.date+'</div></div><button class="x" onclick="delEx('+i+')">✕</button></div><div class="bar"><i style="width:'+Math.min(100,p)+'%;background:linear-gradient(90deg,#f472b6,#fbbf24)"></i></div></div>'}).join('')||'<p class="mu">No marks saved yet.</p>';
+ return '<h1>Exam marks</h1><div class="sub">Store every result and watch your average climb.</div>'+
+ '<div class="card"><div class="grid"><div><div class="mu">Average</div><div class="stat">'+Math.round(avg)+'%</div></div><div><div class="mu">Overall grade</div><div class="stat">'+(S.exams.length?grade(avg):'–')+'</div></div><div><div class="mu">Exams</div><div class="stat">'+S.exams.length+'</div></div></div></div>'+
+ '<div class="card"><div class="row"><input id="es" placeholder="Subject / exam"><input id="em" type="number" placeholder="Marks" style="max-width:100px"><input id="ex" type="number" placeholder="Out of 100" style="max-width:110px"><button class="btn" onclick="addEx()">Save</button></div>'+l+'</div>';
+}
+var types=['Study','Reading','Phone','Sports','Sleep','Other'];
+function fmt(s){var m=Math.floor(s/60),x=s%60,h=Math.floor(m/60);return String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function tick(){var e=$('tm');if(e&&run)e.textContent=fmt(Math.floor((Date.now()-run.s)/1000));else if(e)e.textContent='00:00:00';if(run)setTimeout(function(){if(tab=='fo')tick()},500)}
+function startT(){run={type:$('ty').value,s:Date.now()};render()}
+function stopT(){var m=Math.max(1,Math.round((Date.now()-run.s)/60000));logAct(run.type,m);run=null;render()}
+function logAct(t,m){S.acts.push({type:t,min:m,date:today()});save();toast('Logged '+m+' min of '+t);if(t=='Phone'&&mins('Phone',today())>S.phoneLimit)toast('📵 Phone limit crossed! Put it down and refocus.')}
+function manual(){var m=+$('mm').value;if(m>0)logAct($('mt').value,m);render()}
+function vFo(){
+ var t=today(),bars=types.map(function(x){var m=mins(x,t);return '<div style="margin-top:8px"><div class="mu" style="display:flex;justify-content:space-between"><span>'+x+'</span><span>'+m+'m</span></div><div class="bar"><i style="width:'+Math.min(100,m/240*100)+'%"></i></div></div>'}).join('');
+ var opts=types.map(function(x){return '<option>'+x+'</option>'}).join('');
+ return '<h1>Activity tracker</h1><div class="sub">Browsers can’t read real phone usage, so log it here: time your activities and keep your phone under your limit.</div>'+
+ '<div class="card"><div class="timer" id="tm">00:00:00</div>'+(run?'<p class="mu" style="text-align:center">Tracking: '+run.type+'</p><div class="row"><button class="no" style="flex:1" onclick="stopT()">⏹ Stop &amp; save</button></div>':'<div class="row"><select id="ty" style="flex:1">'+opts+'</select><button class="ok" onclick="startT()">▶ Start</button></div>')+'</div>'+
+ '<div class="card"><h3>Quick log</h3><div class="row"><select id="mt">'+opts+'</select><input id="mm" type="number" placeholder="Minutes" style="max-width:110px"><button class="btn" onclick="manual()">Add</button></div></div>'+
+ '<div class="card"><h3>Today</h3>'+bars+'</div>';
+}
+function addRm(){var t=$('rt').value.trim(),tm=$('rtm').value;if(!t||!tm)return;S.rem.push({t:t,time:tm,last:''});save();render();try{if('Notification' in window&&Notification.permission=='default')Notification.requestPermission()}catch(e){}}
+function delRm(i){S.rem.splice(i,1);save();render()}
+function vRm(){
+ var l=S.rem.map(function(r,i){return '<div class="item"><div class="t"><b>'+esc(r.t)+'</b><div class="mu">Daily at '+r.time+'</div></div><button class="x" onclick="delRm('+i+')">✕</button></div>'}).join('')||'<p class="mu">No reminders yet.</p>';
+ return '<h1>Reminders</h1><div class="sub">Daily alerts for class, homework and revision. Keep this tab open to get notified.</div><div class="card"><div class="row"><input id="rt" placeholder="e.g. Revise Physics"><input id="rtm" type="time"><button class="btn" onclick="addRm()">Add</button></div>'+l+'</div>';
+}
+setInterval(function(){var n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t=today(),ch=false;
+ S.rem.forEach(function(r){if(r.time==hm&&r.last!=t){r.last=t;ch=true;toast('⏰ '+r.t);try{if('Notification' in window&&Notification.permission=='granted')new Notification('StudyPulse',{body:r.t})}catch(e){}}});if(ch)save()},15000);
+render();
+</script></body></html>
